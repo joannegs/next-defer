@@ -1,4 +1,5 @@
 import { idle } from '../triggers/idle';
+import { immediate } from '../triggers/immediate';
 import { timer } from '../triggers/timer';
 import { domTriggerRegistry } from './domTriggerRegistry';
 import type { ElementRef, NormalizedTrigger } from '../types/trigger.types';
@@ -18,6 +19,8 @@ function armSinglesTrigger(
   switch (trigger.kind) {
     case 'idle':
       return idle(trigger.timeout).triggerSubscribe(element, fire);
+    case 'immediate':
+      return immediate().triggerSubscribe(element, fire);
     case 'timer':
       return timer(trigger.ms).triggerSubscribe(element, fire);
     case 'viewport': {

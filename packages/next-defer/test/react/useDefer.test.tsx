@@ -93,6 +93,16 @@ describe('useDefer', () => {
     await waitFor(() => expect(getByTestId('target').textContent).toBe('visible'));
   });
 
+  it('becomes "visible" once the immediate trigger fires', async () => {
+    const load = vi.fn(() => Promise.resolve());
+    const { getByTestId } = render(<Probe load={load} on="immediate" />);
+
+    await flushMicrotasks();
+    expect(load).toHaveBeenCalledOnce();
+
+    await waitFor(() => expect(getByTestId('target').textContent).toBe('visible'));
+  });
+
   it('becomes "error" when load rejects', async () => {
     const load = vi.fn(() => Promise.reject(new Error('boom')));
     const { getByTestId } = render(<Probe load={load} on="interaction" />);
@@ -228,6 +238,16 @@ describe('useDefer', () => {
       await waitFor(() => expect(getByTestId('target').textContent).toBe('visible'));
 
       expect(load).toHaveBeenCalledOnce();
+    });
+
+    it('calls load without displaying when prefetch is "immediate"', async () => {
+      const load = vi.fn(() => Promise.resolve());
+      const { getByTestId } = render(<Probe load={load} on="interaction" prefetch="immediate" />);
+
+      await flushMicrotasks();
+
+      expect(load).toHaveBeenCalledOnce();
+      expect(getByTestId('target').textContent).toBe('placeholder');
     });
 
     it('does not prefetch when no prefetch option is given', () => {
@@ -458,6 +478,19 @@ describe('useDefer', () => {
       );
 
       fireEvent.click(getByTestId('target'));
+      await waitFor(() => expect(getByTestId('target').textContent).toBe('visible'));
+
+      expect(load).toHaveBeenCalledOnce();
+    });
+
+    it('calls load only once with "immediate", despite the double-invoked mount effects', async () => {
+      const load = vi.fn(() => Promise.resolve());
+      const { getByTestId } = render(
+        <StrictMode>
+          <Probe load={load} on="immediate" />
+        </StrictMode>,
+      );
+
       await waitFor(() => expect(getByTestId('target').textContent).toBe('visible'));
 
       expect(load).toHaveBeenCalledOnce();

@@ -10,7 +10,7 @@ describe('normalize', () => {
     expect(normalize(undefined)).toEqual({ kind: 'idle' });
   });
 
-  it.each(['idle', 'viewport', 'interaction', 'hover'] as const)(
+  it.each(['idle', 'viewport', 'interaction', 'hover', 'immediate'] as const)(
     'converts the "%s" string shorthand',
     (trigger) => {
       expect(normalize(trigger)).toEqual({ kind: trigger });

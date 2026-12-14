@@ -22,6 +22,15 @@ describe('armTriggers', () => {
       expect(fire).toHaveBeenCalledOnce();
     });
 
+    it('dispatches "immediate" to the immediate trigger', async () => {
+      const fire = vi.fn();
+      armTriggers(document.createElement('div'), null, [{ kind: 'immediate' }], fire);
+
+      expect(fire).not.toHaveBeenCalled();
+      await Promise.resolve();
+      expect(fire).toHaveBeenCalledOnce();
+    });
+
     it('dispatches "timer" to the timer trigger', () => {
       vi.useFakeTimers();
 

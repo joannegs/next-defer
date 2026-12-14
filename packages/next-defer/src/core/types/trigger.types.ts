@@ -14,7 +14,8 @@ export type Trigger =
   | 'hover'
   | { hover: { ref: ElementRef } }
   | { timer: Duration }
-  | { when: boolean };
+  | { when: boolean }
+  | 'immediate';
 
 export type NormalizedTrigger =
   | { kind: 'idle'; timeout?: number }
@@ -22,6 +23,7 @@ export type NormalizedTrigger =
   | { kind: 'interaction'; ref?: ElementRef }
   | { kind: 'hover'; ref?: ElementRef }
   | { kind: 'timer'; ms: number }
-  | { kind: 'when'; value: boolean };
+  | { kind: 'when'; value: boolean }
+  | { kind: 'immediate' };
 
 export type TriggerKind = NormalizedTrigger['kind'];
