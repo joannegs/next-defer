@@ -42,6 +42,16 @@ export default function Page() {
       <h1>next-defer playground</h1>
       <p>An exemple for each trigger (`on`). Scroll the page and interact with each section.</p>
 
+      <Section title="immediate" description="Loads right after mount, on the next microtask.">
+        <Defer
+          load={() => import('../components/heavy/HeavyCard')}
+          on="immediate"
+          props={{ label: 'immediate' }}
+          placeholder={placeholder('loading immediately…')}
+          loading={loading}
+        />
+      </Section>
+
       <Section title="idle" description="Loads when the browser is idle.">
         <Defer
           load={() => import('../components/heavy/HeavyCard')}
